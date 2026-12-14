@@ -1,0 +1,22 @@
+# Project groups on the home page, in display order.
+# Each project's front matter sets `group` to one of these ids and `order` (lower first).
+- id: research
+  title: Research
+- id: space
+  title: Space traffic and orbital debris
+  blurb: Independent research on collision-avoidance coordination between operators and on debris growth.
+- id: gnc
+  title: Guidance, navigation and control
+  blurb: Flight and attitude control, state-space design and the robotics that test it.
+- id: optimization
+  title: Optimization and CFD
+  blurb: Topology optimization, adjoint methods and flow simulation.
+- id: propulsion
+  title: Propulsion and astrodynamics
+  blurb: Gas-dynamic engine design and interplanetary trajectory reconstruction.
+- id: design
+  title: Design and manufacturing
+  blurb: Machine design, CAD/CAM and built hardware.
+- id: software
+  title: Software and signals
+  blurb: Communication theory, engineering tools and course software.

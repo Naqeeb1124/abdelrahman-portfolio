@@ -2,47 +2,31 @@
 layout: default
 categories: [Aerospace, Orbital Mechanics, MATLAB, Math]
 title: "Jupiter Icy Moons Explorer Investigation"
-description: "Reconstruction of ESA's JUICE trajectory to Jupiter. Phase A extracts flyby events and state vectors from NAIF SPICE kernels. Phase B solves Lambert arcs between encounters and optimizes deep-space-maneuver timing with fmincon (SQP) to minimize delta-v and match ESA's reference trajectory."
+description: "Reconstruction of ESA JUICE's gravity-assist cruise to Jupiter (lunar-Earth, Venus and Earth flybys). Flyby epochs and states come from NAIF SPICE kernels; the trajectory is an MGA-1DSM model with a universal-variable Lambert solver and deep-space-maneuver timing optimized with fmincon (SQP), and flyby feasibility is checked through turning angles and periapsis altitudes. Inbound and outbound v∞ mismatches are 0.008 to 0.49 km/s at the flybys and 2.7 km/s at Jupiter arrival; a two-maneuver final leg is the planned fix."
 image: "image.png"
 files:
   - name: "Mission Analysis Report"
     path: "202200281 mission analysis.pdf"
-  - name: "Mathematical Analysis"
-    path: "JUICE_Mathematical_Analysis.pdf"
   - name: "Replication Report"
     path: "juice_replication_report.pdf"
-  - name: "Trajectory Visualization"
-    path: "image.png"
   - name: "MATLAB Code - Phase A"
-    path: "phaseA_uncommented.m"
+    path: "phaseA.m"
   - name: "MATLAB Code - Phase B"
-    path: "phaseB_uncommented.m"
+    path: "phaseB.m"
+group: "propulsion"
+order: 1
+context: "Self-directed project"
+period: "Mar 2025, updated Jan 2026"
+summary: "Reconstruction of ESA JUICE's gravity-assist cruise to Jupiter with SPICE truth data, a Lambert solver and deep-space-maneuver timing optimized by SQP."
 ---
- 
-Abdelrahman Mohamed Alnaqeeb  
-March 2025 (updated on January 2026)
 
-## Project Phases
+## Approach
 
-### Phase A: Mission Analysis & SPICE Integration
-Phase A focused on the extraction and processing of high-fidelity mission data using **NAIF SPICE kernels**. The investigation involved:
-- **Data Acquisition:** Integrating planetary constants and spacecraft ephemeris data.
-- **Event Identification:** Precise tracking of key mission milestones, including the **Lunar-Earth Flyby (2024)**, **Venus Flyby (2025)**, and multiple Earth gravity assists.
-- **State Vector Analysis:** Calculating position and velocity vectors relative to various celestial bodies to validate the mission timeline.
+- **Truth data.** NAIF SPICE kernels give the flyby epochs and the planet and spacecraft states: the lunar-Earth, Venus and Earth gravity assists of the 2023 launch.
+- **Trajectory model.** A multiple-gravity-assist model with one deep-space manoeuvre per leg (MGA-1DSM), with a universal-variable Lambert solver for both short- and long-way transfers.
+- **Optimisation.** The deep-space-manoeuvre timing of each leg is optimised with fmincon (SQP) to minimise delta-v while matching the ESA reference trajectory.
+- **Feasibility.** Each flyby is checked through its turning angle and periapsis altitude.
 
-### Phase B: Trajectory Optimization & Simulation
-Phase B shifted towards numerical modeling and optimization of the spacecraft's path:
-- **DSM Optimization:** Implementing **Deep Space Maneuver (DSM)** timing optimization using MATLAB's `fmincon` with a Sequential Quadratic Programming (SQP) algorithm.
-- **Cost Function Development:** Minimizing the delta-V requirements and matching the simulated trajectory to "truth data" from the ESA mission profile.
-- **Lambert Solver Implementation:** Solving the orbital transfer problems between planetary encounters to determine the most efficient trajectory legs.
+## Results
 
-## Contents
-
-- Introduction
-- Construction of the Undertaken System
-- Design of the System
-- Self-Reflection and Potential Enhancements
-- Conclusions
-- References
-
-
+The inbound and outbound hyperbolic excess speeds match to 0.008–0.49 km/s at the flybys. The mismatch at Jupiter arrival is 2.7 km/s, which points to the final leg needing a second deep-space manoeuvre.

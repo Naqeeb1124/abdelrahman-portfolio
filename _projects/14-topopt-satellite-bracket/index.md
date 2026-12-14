@@ -1,25 +1,38 @@
 ---
 layout: default
-categories: [Mechanical Design, Simulation, CAD, Math, Python, Topology Optimization]
+categories: [Topology Optimization, Structural Analysis, SolidWorks Simulation, CAD]
 title: "Topology Optimization of a Satellite Bracket"
 image: "image.png"
-description: "Topology optimization of an Al 7075-T6 satellite bracket: mass minimization subject to compliance and stress constraints under multiple launch load cases. It uses SIMP with adjoint sensitivities, P-norm stress aggregation, and MMA. The optimized design is 65% lighter at a 35% volume fraction, keeps a safety factor of 1.50, and forms three bone-like gussets."
+description: "Topology optimization of a satellite mounting bracket in SolidWorks Simulation. A linear-static baseline (82,770 degrees of freedom; 10.5 MPa peak von Mises stress) was followed by compliance minimization with the mass limited to 45% of the original and a 36.8 MPa stress constraint. The study converged in 37 iterations to a truss-like layout with two large openings along the load paths."
 files:
-  - name: "Mathematical Analysis (report)"
-    path: "analysis-and-code/Topology_optimization_of_Satellite_Bracket.pdf"
-  - name: "Python outline of the optimization loop"
-    path: "analysis-and-code/topology_optimization.py"
   - name: "Bracket CAD file"
     path: "bracket.SLDPRT"
+group: "optimization"
+order: 1
+context: "Self-directed project"
+period: "Sep 2025"
+summary: "Compliance minimization of a satellite mounting bracket in SolidWorks Simulation under a 45% mass limit and a stress constraint, converging in 37 iterations."
 ---
 
-## Project Overview
+## Setup
 
-The goal was a lightweight satellite bracket that still meets its structural requirements under multiple launch load cases.
+The bracket is fixed along its back face and loaded along its top flange, plus a point load (arrows in the figure above). Frozen regions keep the mounting and load faces in the design.
 
-*   **Formulation:** Mass minimization subject to compliance and von Mises stress constraints. Material: Al 7075-T6, chosen for its strength-to-weight ratio and space heritage.
-*   **Method:** SIMP material interpolation, adjoint sensitivity analysis for compliance and stress (with P-norm aggregation), density filtering, Heaviside projection, and the Method of Moving Asymptotes (MMA).
-*   **Result:** At a 35% volume fraction the bracket is **65% lighter**. Maximum von Mises stress rises from 124.2 MPa to 334.7 MPa, giving a safety factor of 1.50 (4.05 for the solid part). The design stays clear of resonance in the 50–150 Hz launch excitation range. The optimized geometry forms three bone-like gussets along the main load paths.
-*   **Post-processing:** Elements with density above 0.5 are extracted with marching cubes into a watertight STL surface for manufacturing.
+## Static baseline
 
-The Python file is a structural outline of the optimization loop (element stiffness, compliance sensitivity, density filter, Heaviside projection) that accompanies the report. It is not a complete solver.
+A linear-static study of the solid bracket in SolidWorks Simulation gives the reference for the optimization:
+
+| Quantity | Value |
+|---|---|
+| Degrees of freedom | 82,770 |
+| Mass | 2.097 kg |
+| Peak von Mises stress | 10.5 MPa |
+| Peak displacement | 5.98 µm |
+
+## Topology study
+
+The topology study minimizes compliance with the mass limited to 45% of the original and the stress limited to 36.8 MPa, on a mesh of 70,966 elements. It converged in 37 iterations, with the compliance measure falling from 1.57 × 10⁻² to 4.22 × 10⁻³ over the run. The result, shown above, keeps a stiff outer frame and a diagonal strut with two large openings, so material sits along the direct load paths.
+
+## Theory
+
+Alongside the SolidWorks study I worked through the theory behind density-based methods: SIMP interpolation, adjoint sensitivities of compliance and aggregated stress, density filtering and projection, and the method of moving asymptotes. The same machinery, written by hand, drives my [dryer airflow optimization]({{ '/projects/32-lotus-power-dryer-topopt/' | relative_url }}).

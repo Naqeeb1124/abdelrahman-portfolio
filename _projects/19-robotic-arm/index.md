@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Robotic Arm Design & Control"
-description: "Design, kinematic modeling, and build of a 3-DOF servo-driven robotic arm. Analytical forward and inverse kinematics run in a MATLAB digital twin that commands the Arduino-controlled hardware over serial. The structure is a lightweight 3 mm wood truss designed around the servos' torque limits. Team of 4; I did most of the work."
+description: "Design, kinematic modelling and build of a 3-DOF servo-driven robotic arm. Analytical forward and inverse kinematics run in a MATLAB digital twin with joint limits, reach scaling and smoothed trajectories, which commands the Arduino-controlled hardware over serial. The links are laser-cut plywood Warren trusses sized around the servos' torque limits. Team of 4; I did the technical work."
 categories: [Mechatronics, Robotics, Control Systems, CAD]
 image: "robitic-arm.png"
 files:
@@ -25,18 +25,21 @@ files:
     path: "dxf files/baseplate.DXF"
   - name: "DXF - Forearm"
     path: "dxf files/forearm.DXF"
+group: "gnc"
+order: 4
+context: "SPC 428 Mechatronics, Zewail City"
+period: "Fall 2025"
+summary: "3-DOF servo arm with analytical forward and inverse kinematics and a MATLAB digital twin that drives the Arduino hardware over serial."
 ---
 
-## Project Overview
+## Kinematics
 
-This project focuses on the complete design and implementation of a robotic arm. It integrates mechanical design, electronic control, and software simulation.
+The arm is a yaw–pitch–pitch chain: a rotating base, a shoulder and an elbow. Forward kinematics gives the tip position from the three joint angles, and a geometric inverse-kinematics solution (atan2 and the law of cosines) gives the joint angles for a target point.
 
-## Key Features
+## Digital twin
 
-- **Mechanical Design**: Custom parts designed in SolidWorks and prepared for manufacturing with DXF files.
-- **Control System**: Arduino-based control logic for precise movement.
-- **Simulation**: MATLAB script for visualization and control analysis (`visualization_and_control_script.m`).
+A MATLAB model of the arm, written without the Robotics Toolbox, takes targets as Cartesian coordinates or keyboard commands. It clamps targets above the floor, scales unreachable targets back into the workspace, enforces the servo limits, and interpolates smooth joint trajectories. The same script drives the hardware over a serial link to an Arduino Uno.
 
-## Resources
+## Hardware
 
-The project resources include the full engineering report, source code for both the microcontroller and simulation environment, and the CAD files used for fabrication.
+The links are laser-cut 3 mm plywood Warren trusses (17 cm and 18.95 cm), light enough for SG90 servos: the shoulder's static load is 0.39 kg·cm against a 1.8 kg·cm stall torque, a safety factor of about 4.6. Positions were checked against a calibrated LiDAR camera.

@@ -13,28 +13,26 @@ files:
     path: "parts-cad-cam/part1004-cad.SLDDRW"
   - name: "Part 1004 CAM File (Mastercam)"
     path: "parts-cad-cam/cam-p1004.emcam"
+group: "design"
+order: 3
+context: "REE 222 Engineering Production, Zewail City"
+summary: "SolidWorks models and Mastercam CNC-turning toolpaths for two mini-rocket parts, with theoretical machining times compared against measured ones."
 ---
- 
-## Institution
-Zewail City of Science and Technology  
-Course: REE 222 - Engineering Production
 
-## P-1003 Rocket Assembly
-- **Initial Dimensions**: Length 0.8 in, Diameter 1 in
-- **Processes**: External Turning, Drilling, Boring, Grooving, Parting Off
+## Parts
 
-## P-1004 Rocket Assembly
-- **Initial Dimensions**: Length 1.2 in, Diameter 1 in
-- **Processes**: External Turning, Grooving, Drilling, Internal Threading, Internal Taper Turning, Parting
+| Part | Stock | Operations |
+|---|---|---|
+| P-1003 | 0.8 in long, 1 in diameter | external turning, drilling, boring, grooving, parting off |
+| P-1004 (my part) | 1.2 in long, 1 in diameter | external turning, grooving, drilling, internal threading, internal taper turning, parting |
 
-## Calculations
-- Machine time increases due to setup and moving time between processes.
+Both parts were modelled in SolidWorks, and the CNC turning toolpaths were built in Mastercam.
 
-## Results
-- **P-1003**: Actual time 2m 24s, Theoretical time 1m 1s (video sped up, setup time ignored, feed rate 0.0046875 in/rev vs 0.004 in/rev)
-- **P-1004**: Actual time 42s, Theoretical time 1m 2s (video sped up, setup time ignored, feed rate 0.019 in/rev vs 0.0028 in/rev)
+## Machining time
 
-## Visuals
-- CAD and CAM photos included for design and machining verification.
+| Part | Measured | Theoretical |
+|---|---|---|
+| P-1003 | 2 min 24 s | 1 min 1 s |
+| P-1004 | 1 min 2 s | 42 s |
 
-
+The report attributes the differences to setup time and to differences in feed rate (0.0047 against 0.004 in/rev for P-1003, 0.019 against 0.0028 in/rev for P-1004).

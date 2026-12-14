@@ -1,6 +1,6 @@
 title: "Abdelrahman Mohamed Alnaqeeb — Engineering Portfolio"
 email: "abdelrahmanalnaqeeb@gmail.com"
-description: "Aerospace engineering projects in guidance and control, optimization, CFD, and mechanical design."
+description: "Aerospace engineering portfolio of Abdelrahman Mohamed Alnaqeeb: mean-field guidance of fixed-wing fleets, adjoint-based optimization, flight control and CFD."
 baseurl: "/abdelrahman-portfolio"
 url: "https://naqeeb1124.github.io"
 repository: "Naqeeb1124/abdelrahman-portfolio"
@@ -42,8 +42,11 @@ exclude:
   - Gemfile.lock
   - node_modules/
   - vendor/
+  - LICENSE
+  - .gitattributes
 
 
 # GitHub Pages settings
 github:
   is_project_page: true
+author: "Abdelrahman Mohamed Alnaqeeb"

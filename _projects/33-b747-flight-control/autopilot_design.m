@@ -1,0 +1,62 @@
+clc; clear; close all;
+A_long = [ 0,  0.0337,     0, -32.174;
+    0, -0.4197, 518.0,       0;
+    0, -0.00158, -0.420,     0;
+    0,       0,     1,       0];
+B_long = [2.02; -16.9; -1.037; 0];
+C_long = [0, 0, 0, 1];
+D_long = 0;
+sys_long = ss(A_long, B_long, C_long, D_long);
+sys_long_tf = tf(sys_long);
+disp('--- Longitudinal Open-Loop Transfer Function [Theta(s)/Delta_e(s)] ---');
+sys_long_tf
+opts = pidtuneOptions('DesignFocus', 'reference-tracking');
+[C_long_pid, info_long] = pidtune(sys_long_tf, 'PID', opts);
+disp('--- Longitudinal PID Controller Gains ---');
+C_long_pid
+sys_long_cl = feedback(C_long_pid * sys_long_tf, 1);
+t_long = 0:0.1:200;
+[y_long_ol, t_long_ol] = step(sys_long_tf, t_long);
+[y_long_cl, t_long_cl] = step(sys_long_cl, t_long);
+figure('Name', 'Longitudinal Autopilot Response');
+subplot(2,1,1);
+plot(t_long_ol, y_long_ol, 'r', 'LineWidth', 1.5);
+title('Open-Loop Pitch Response to Elevator Step (Unaugmented Phugoid)');
+xlabel('Time (s)'); ylabel('\theta (rad)'); grid on;
+subplot(2,1,2);
+plot(t_long_cl, y_long_cl, 'b', 'LineWidth', 1.5);
+title('Closed-Loop Pitch Response (With Autopilot)');
+xlabel('Time (s)'); ylabel('\theta (rad)'); grid on;
+A_lat = [-0.085,      0, -518.0, 32.174;
+    -0.012, -1.150,  0.280,      0;
+    0.0045, -0.062, -0.185,      0;
+    0,    1.0,      0,      0];
+B_lat = [0, 2.15;
+    1.08, 0.14;
+    -0.03, -0.85;
+    0, 0];
+
+B_aileron = B_lat(:, 1);
+C_lat = [0, 0, 0, 1];
+D_lat = 0;
+sys_lat = ss(A_lat, B_aileron, C_lat, D_lat);
+sys_lat_tf = tf(sys_lat);
+disp('--- Lateral Open-Loop Transfer Function [Phi(s)/Delta_a(s)] ---');
+sys_lat_tf
+[C_lat_pid, info_lat] = pidtune(sys_lat_tf, 'PID');
+disp('--- Lateral PID Controller Gains ---');
+C_lat_pid
+sys_lat_cl = feedback(C_lat_pid * sys_lat_tf, 1);
+t_lat = 0:0.5:1000;
+[y_lat_ol, t_lat_ol] = step(sys_lat_tf, t_lat);
+t_lat_cl_time = 0:0.1:400;
+[y_lat_cl, t_lat_cl] = step(sys_lat_cl, t_lat_cl_time);
+figure('Name', 'Lateral Autopilot Response');
+subplot(2,1,1);
+plot(t_lat_ol, y_lat_ol, 'r', 'LineWidth', 1.5);
+title('Open-Loop Roll Response to Aileron Step (Unaugmented Spiral)');
+xlabel('Time (s)'); ylabel('\phi (rad)'); grid on;
+subplot(2,1,2);
+plot(t_lat_cl, y_lat_cl, 'b', 'LineWidth', 1.5);
+title('Closed-Loop Roll Response (With Autopilot)');
+xlabel('Time (s)'); ylabel('\phi (rad)'); grid on;

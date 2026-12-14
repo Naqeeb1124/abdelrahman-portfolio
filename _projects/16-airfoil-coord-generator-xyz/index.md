@@ -14,35 +14,22 @@ files:
     path: "https://github.com/Naqeeb1124/abdelrahman-portfolio/tree/main/_projects/16-airfoil-coord-generator-xyz/airfoil-backend"
   - name: "Frontend Source (GitHub)"
     path: "https://github.com/Naqeeb1124/abdelrahman-portfolio/tree/main/_projects/16-airfoil-coord-generator-xyz/airfoil-generator"
+group: "software"
+order: 2
+summary: "Flask and React tool that generates NACA 4-digit airfoil coordinates and converts them to the XYZ curve format SolidWorks imports."
 ---
 
-## Project Overview
+## What it does
 
-This project is a web-based tool for generating and processing airfoil coordinate files. It provides a simple interface for aerospace engineers and students to create NACA airfoil geometries for use in CAD software like SolidWorks.
+- **NACA 4-digit airfoils.** Enter a code such as 2412 and get the x, y coordinates of the section.
+- **CAD import.** Upload a CSV of airfoil coordinates and get the three-column XYZ format that SolidWorks reads with *Curve Through XYZ Points*.
 
-The application has two main features:
-*   **NACA Airfoil Generation:** Users can input any 4-digit NACA series code (e.g., 2412) and the application will generate the corresponding x, y coordinates.
-*   **Coordinate File Conversion:** Users can upload a CSV file with airfoil coordinates and the application will convert it to a format suitable for import into SolidWorks (a 3-column XYZ format).
+The backend is Python and Flask, and the frontend is React. A [public demo](https://airfoil-generator-solidworks.onrender.com/) is hosted on a free tier and can take about a minute to start.
 
-The backend is built with Python and Flask, and the frontend is a modern web interface.
+## Running it locally
 
-## Public Demo
+```bash
+python run_application.py
+```
 
-Click [here](https://airfoil-generator-solidworks.onrender.com/) to access the public website demo. (might have to wait a minute because the website has to be re-deployed if a certain period of inactivity passes).
-
-## Running the Application
-
-To run the airfoil coordinate generator:
-
-1.  **Navigate to the project directory:**
-    ```bash
-    cd _projects/16-airfoil-coord-generator-xyz
-    ```
-2.  **Run the application script:**
-    ```bash
-    python run_application.py
-    ```
-    The script will guide you through installing any necessary dependencies.
-
-3.  **Open your web browser** to [http://localhost:5000](http://localhost:5000) to use the application.
-
+The script installs the dependencies and serves the app at http://localhost:5000.

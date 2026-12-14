@@ -9,18 +9,15 @@ files:
     path: "Airfoils_and_Joukowsky_transform.pdf"
   - name: "Python Code"
     path: "code/joukowski_airfoil.py"
+group: "optimization"
+order: 5
+summary: "Potential-flow theory of Joukowsky airfoils, with a Python tool whose sliders reshape the mapped airfoil and its flow field."
 ---
-  
-## Institution
-Zewail City of Science and Technology
 
-## Abstract
-Report on potential flow theory, Laplace's equation, stream functions, Joukowsky transform for airfoil design, program for visualizing transformations, and flow over Joukowski airfoils.
+## The report
 
-## Contents
-1. Elementary Flow Functions
-2. Airfoils & Joukowsky Transform
-3. Program for Visualizing Joukowsky Transform
-4. Flow Visualization over Joukowski Airfoil
+The report builds potential-flow theory from Laplace's equation: the elementary flows and their stream functions, flow around a circular cylinder, and the Joukowsky map that carries the cylinder flow onto an airfoil.
 
+## The visualizer
 
+The Python program shows the circle before and after the map and the flow around the resulting airfoil. Six sliders control the horizontal and vertical offset of the circle, its radius, the angle of attack, the free-stream speed and the strength of the transform, so the effect of each parameter on the shape and the flow can be seen directly.

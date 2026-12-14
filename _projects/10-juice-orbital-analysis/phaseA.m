@@ -1,6 +1,7 @@
 clear; clc;
 
-root_path = 'E:\Projects\general matlab space\kernels\';
+% SPICE kernels (lsk, pck, spk) are expected in a 'kernels' folder next to this script.
+root_path = fullfile(fileparts(mfilename('fullpath')), 'kernels');
 
 kernels = {
     fullfile(root_path, 'lsk', 'naif0012.tls'),

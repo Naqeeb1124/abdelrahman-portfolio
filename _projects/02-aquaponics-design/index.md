@@ -6,30 +6,19 @@ description: "Fluid-mechanics design of a closed-loop aquaponics system: a 1,000
 files:
   - name: "Project Report"
     path: "Aquaponics system design.pdf"
+group: "design"
+order: 4
+summary: "Fluid-mechanics sizing of a closed-loop aquaponics system: bell siphon, venturi meter and venturi aerator for a 1,000 L tank at 300 L/h."
 ---
-## Institution
-Zewail City of Science and Technology  
-Course: ENGR207 - Fluid Mechanics
 
-## Abstract
-Sustainable system combining fish farming and plant cultivation in a closed loop, with fish waste nourishing plants and plants filtering water.
+## The system
 
-## Introduction
-Aquaponics combines aquaculture and hydroponics. Fish waste provides nutrients for plants; plants clean water for fish. Components: fish tank, grow beds, circulation system.
+Aquaponics couples fish farming with hydroponics in one closed loop: fish waste feeds the plants, and the plants clean the water that returns to the fish. This design has a 1,000 L fish tank, a gravel-filled grow bed, and a pump circulating 300 L/h.
 
-## Methodology
-Analyzed bell siphon, venturi meter, venturi aerator with equations for flow rates, Reynolds numbers, dimensions.
+## Fluid-mechanics sizing
 
-## Results
-Fish tank: 1m³, 1000L. Grow bed: Rectangular, gravel-filled. Circulation: 300L/h with pump, pipes, valves. Achieves nutrient distribution and oxygenation.
+- **Bell siphon** that drains the grow bed in cycles, so the roots alternate between flooding and air.
+- **Venturi meter** to measure the circulation flow.
+- **Venturi aerator** that draws in air to oxygenate the tank without a separate air pump.
 
-## Conclusions
-Affordable ($1900), sustainable food production with year-round yield, reduced environmental impact, efficient water use.
-
-## References
-1. Haryanto et al. (2019) J. Phys.: Conf. Ser. 1211 012047
-2. AIP Conf. Proc. 2197, 020001 (2020)
-3. A. Reyes Yanes, P. Martinez, R. Ahmad, Towards automated aquaponics
-... (and others as listed)
-
-
+Each component is sized from the flow rate and the Reynolds number of its passages. The estimated cost of the system is $1,900.

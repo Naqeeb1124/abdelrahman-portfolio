@@ -1,47 +1,27 @@
 ---
 layout: default
+math: true
 categories: [Aerospace, Mechanical Design, Aerodynamics]
 title: "Glider Design Project"
 image: "image.png"
-description: "Designed, built, and flight-tested a 22.6 g balsa-wood glider. The airfoil-shaped wing, raised from aspect ratio 8 to 16 to cut induced drag, and the tail were sized from OpenVSP analysis of CL, CD, and CM versus angle of attack. The glider flew 34 m in open-field testing. Team of 3; I did most of the work."
+description: "Designed, built and flight-tested a 22.6 g balsa-wood glider. The airfoil-shaped wing (40 × 4.5 cm, with dihedral for roll stability) and the tail were sized from OpenVSP estimates of CL, CD0 and Cm against angle of attack, and the CG was set with a clay nose weight. The glider flew 20 m in testing and 34 m in open air. Team of 3; I did most of the work."
 files:
   - name: "Project Report"
     path: "Glider Design project report team 4.pdf"
+group: "design"
+order: 1
+context: "SPC 201 Introduction to Air and Space Flight, Zewail City"
+summary: "Balsa-wood glider sized with OpenVSP estimates of lift, drag and pitching moment, then built and flown: 20 m in testing, 34 m in open air."
 ---
 
- 
-## Institution
-Zewail City of Science and Technology  
-Course: SPC201 - Introduction to Air and Space Flights
+## Design
 
-## Abstract
-Design unpowered glider relying on glide characteristics. Used 3mm/4mm balsawood sheets, 6mm rod, clay for nose weight. Wing AR ~8 (later 16). Stabilizer at back. Airfoil-shaped wing for lift.
+The brief was an unpowered glider built from balsa: 3 and 4 mm sheets, a 6 mm rod for the fuselage, and clay as nose weight. Instead of the recommended flat plate, we sanded the wing to an airfoil section for more lift. The first 3 mm wing was too flexible, so it was rebuilt in 4 mm. A longer, narrower wing reduces induced drag, $$D_i = L\,C_L / (\pi\,AR)$$, and dihedral gives roll stability.
 
-## Introduction
-Shaped wing as airfoil despite flat plate recommendation. Initial 3mm thin, unstable; increased to 4mm for stability. AR 16 reduced induced drag (Di = L * CL / (π AR)).
+## Analysis
 
-Desirable traits: High L/D, suitable CL/CD, alpha=5°, camber, t/c, low Re, CM.
+OpenVSP estimates of the pitching moment, lift and zero-lift drag coefficients against angle of attack set the trim at 5° and fixed the tail and centre-of-gravity positions. The final wing is 40 × 4.5 cm and 4 mm thick, and the glider weighs 22.6 g.
 
-## Methodology
-Used CFD software for calculations:
-- CM_y vs alpha
-- CL vs alpha
-- CD_0 vs alpha
-Mass ~22.56g. Angle of attack 5°.
+## Flight tests
 
-Dimensions: Wing 40cm x 4.5cm x 4mm, stabilizer/fuselage per blueprint.
-
-Dihedral wing for roll stability.
-
-## Results and Discussion
-Built model: Sanded airfoil wing, assembled fuselage, tail, wing. Flight: 20m test, 34m open.
-
-## Conclusions
-Applied aerodynamics to balance stability/performance. Demonstrated CFD use in design.
-
-## References
-1. VSP Aircraft Analysis User Manual: https://openvsp.org/wiki/lib/exe/fetch.php?media=vsp_aircraft_analysis_user_manual.pdf
-2. Airfoil Tools: http://www.airfoiltools.com/
-3. Aerodynamics of Flight: https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_ch03.pdf
-
-
+The glider flew 20 m in the first test and 34 m in open air.
