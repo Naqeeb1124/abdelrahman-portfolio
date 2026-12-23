@@ -4,6 +4,7 @@ categories: [Aerospace, Orbital Mechanics, MATLAB, Math]
 title: "Jupiter Icy Moons Explorer Investigation"
 description: "Reconstruction of ESA JUICE's gravity-assist cruise to Jupiter (lunar-Earth, Venus and Earth flybys). Flyby epochs and states come from NAIF SPICE kernels; the trajectory is an MGA-1DSM model with a universal-variable Lambert solver and deep-space-maneuver timing optimized with fmincon (SQP), and flyby feasibility is checked through turning angles and periapsis altitudes. Inbound and outbound v∞ mismatches are 0.008 to 0.49 km/s at the flybys and 2.7 km/s at Jupiter arrival; a two-maneuver final leg is the planned fix."
 image: "image.png"
+link: https://github.com/Naqeeb1124/juice-trajectory
 files:
   - name: "Mission Analysis Report"
     path: "202200281 mission analysis.pdf"
