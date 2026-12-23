@@ -5,9 +5,10 @@ description: "Aerospace engineering student specializing in control theory and o
 body_class: home
 ---
 {% assign projects = site.projects | sort: 'order' %}
-{% assign thesis = projects | where: 'group', 'research' | where: 'order', 1 | first %}
+{% assign mfg = projects | where: 'group', 'research' | where: 'order', 1 | first %}
 {% assign internship = projects | where: 'group', 'research' | where: 'order', 2 | first %}
 {% assign paper = projects | where: 'group', 'research' | where: 'order', 3 | first %}
+{% assign gradproject = projects | where: 'group', 'research' | where: 'order', 4 | first %}
 
 <section class="intro">
   <div class="intro-text">
@@ -38,20 +39,20 @@ body_class: home
 </section>
 
 <section id="research" class="research" aria-label="Research">
-  {% assign tfolder = thesis.path | split: '/' | slice: 1, 1 | first %}
+  {% assign mfolder = mfg.path | split: '/' | slice: 1, 1 | first %}
   <article class="lead-study">
     <header class="lead-head">
-      <p class="study-kind">My graduation thesis, {{ thesis.period }}</p>
-      <h2 class="display"><a href="{{ thesis.url | remove: '/index' | append: '/' | relative_url }}">When does a mean-field plan hold for a real fixed&#8209;wing fleet?</a></h2>
+      <p class="study-kind">Research in mean-field games, {{ mfg.period }}</p>
+      <h2 class="display"><a href="{{ mfg.url | remove: '/index' | append: '/' | relative_url }}">When does a mean-field plan hold for a real fixed&#8209;wing fleet?</a></h2>
     </header>
     <div class="lead-text">
-      <p>{{ thesis.summary }}</p>
-      <p class="study-people">{{ thesis.supervision }}.</p>
-      <p class="status"><span class="status-mark" aria-hidden="true"></span>{{ thesis.status }}</p>
-      <p><a class="go" href="{{ thesis.url | remove: '/index' | append: '/' | relative_url }}">Problem, method and first results</a></p>
+      <p>{{ mfg.summary }}</p>
+      <p class="study-people">{{ mfg.supervision }}.</p>
+      <p class="status"><span class="status-mark" aria-hidden="true"></span>{{ mfg.status }}</p>
+      <p><a class="go" href="{{ mfg.url | remove: '/index' | append: '/' | relative_url }}">Problem, method and first results</a></p>
     </div>
     <figure class="lead-figure">
-      <img src="{{ '/projects/' | append: tfolder | append: '/' | append: thesis.image | relative_url }}" alt="{{ thesis.image_alt }}">
+      <img src="{{ '/projects/' | append: mfolder | append: '/' | append: mfg.image | relative_url }}" alt="{{ mfg.image_alt }}">
       <figcaption>First verified planner result (1D). With the optimal plan, 94.8% of the swarm is contained and 5.2% leaks into the protected region D, against 24.9% when the responders do not move.</figcaption>
     </figure>
   </article>
@@ -76,6 +77,17 @@ body_class: home
       <img src="{{ '/projects/' | append: ifolder | append: '/' | append: internship.image | relative_url }}" alt="{{ internship.image_alt }}">
       <figcaption>Multi-point topology optimisation of an eight-outlet distributor: designs optimised at one Reynolds number drift, while the two-point design stays within about 3% from Re 1 to 100.</figcaption>
     </figure>
+  </article>
+
+  <article class="lead-study second">
+    <div class="lead-text">
+      <p class="study-kind">Graduation project, {{ gradproject.period }}, in progress</p>
+      <h2><a href="{{ gradproject.url | remove: '/index' | append: '/' | relative_url }}">{{ gradproject.title }}</a></h2>
+    </div>
+    <div class="lead-text">
+      <p>{{ gradproject.summary }}</p>
+      <p><a class="go" href="{{ gradproject.url | remove: '/index' | append: '/' | relative_url }}">Problem and approach</a></p>
+    </div>
   </article>
 </section>
 

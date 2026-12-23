@@ -6,11 +6,11 @@ math: true
 kind: Industry internship
 title: "Flow Splits That Hold at Every Fan Speed"
 summary: "A dryer's shelves must get the same airflow whether the fans run slow or fast. I proved when a flow split is independent of the operating point, derived certified bounds on how far it drifts, and tested multi-point topology optimisation; on the 20-shelf dryer, plates calibrated with RANS hold every shelf within 2.5% from 0.5 to 5 m/s."
-status: "Two manuscripts in preparation: my sole-author flow-split theory paper, being revised after three internal reviews, and a team paper on the 20-tray dryer design, of which I am first author."
+status: "Two manuscripts in preparation, both with me as first author: the flow-split theory paper, now in internal review before submission, and a team paper on the 20-tray dryer design."
 period: "Jun 2026 to present"
 supervision: "CFD and machine learning researcher at Lotus Power, supervised by Dr. Basem Badr"
 context: "Industry internship, Lotus Power"
-role: "Sole author of the flow-split theory paper; first author of the team dryer design paper"
+role: "First author of the flow-split theory paper and of the team dryer design paper"
 description: "In a fan-driven distributor the fan curve sets the operating point, and the operating point moves the flow split. This work characterises splits that do not move, bounds the drift of those that do, and applies both to the internal airflow of a 20-shelf industrial food dryer."
 categories: [Flow Distribution, Topology Optimization, Network Theory, Navier–Stokes / Brinkman, RANS CFD, Ansys Fluent, OpenFOAM, Lean 4, Python]
 image: "multipoint-to-results.png"
