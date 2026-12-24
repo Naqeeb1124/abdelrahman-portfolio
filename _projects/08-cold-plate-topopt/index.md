@@ -4,9 +4,6 @@ categories: [Mechanical Design, Fluid Dynamics, Topology Optimization]
 title: "Cold Plate Design with Topology-Optimized Channels"
 image: "image.png"
 description: "Heat Transfer course project built on the ASME K-16 / IEEE EPS Cold Plate Design Competition brief: an additively manufactured copper cold plate that must dissipate 350 W. Ten fin concepts were screened with a thermal-resistance and pressure-drop model and ranked by a weighted figure of merit (thermal 40%, hydraulic 30%, mass 30%); a hybrid pin-fin design ranked first (FOM 0.53). Its COMSOL temperature profile was compared with a 1D analytic fin model, and I derived the adjoint (KKT) conditions for density-based fluid–thermal topology optimization and used it to generate channel layouts for two inlet/outlet configurations. Team of 3; I did all the technical work."
-files:
-  - name: "Cold Plate Report"
-    path: "cold_plate.pdf"
 group: "optimization"
 order: 2
 context: "Heat Transfer course project, Zewail City, on the ASME K-16 / IEEE EPS cold-plate brief"
