@@ -1,33 +1,47 @@
 ---
 layout: default
-categories: [Aerospace, Orbital Mechanics, MATLAB, Math]
-title: "Jupiter Icy Moons Explorer Investigation"
-description: "Reconstruction of ESA JUICE's gravity-assist cruise to Jupiter (lunar-Earth, Venus and Earth flybys). Flyby epochs and states come from NAIF SPICE kernels; the trajectory is an MGA-1DSM model with a universal-variable Lambert solver and deep-space-maneuver timing optimized with fmincon (SQP), and flyby feasibility is checked through turning angles and periapsis altitudes. Inbound and outbound v∞ mismatches are 0.008 to 0.49 km/s at the flybys and 2.7 km/s at Jupiter arrival; a two-maneuver final leg is the planned fix."
+categories: [Aerospace, Orbital Mechanics, MATLAB, Simulink, Math]
+title: "Rebuilding JUICE's Trajectory from Physics"
+description: "ESA JUICE's cruise to Jupiter, rebuilt from planet positions, gravity and published mission constraints. The spacecraft ephemeris is never an input: it is only used afterwards to check the result. The design uses a multi-revolution Lambert solver, multiple shooting in a full n-body model, primer vector theory and an interval search that bounds the global optimum. A Simulink model then flies it with navigation errors and correction manoeuvres."
 image: "image.png"
 link: https://github.com/Naqeeb1124/juice-trajectory
 files:
-  - name: "Mission Analysis Report"
+  - name: "Technical Report"
+    path: "juice_from_physics_report.pdf"
+  - name: "Mission Analysis Report (2025)"
     path: "202200281 mission analysis.pdf"
-  - name: "Replication Report"
-    path: "juice_replication_report.pdf"
-  - name: "MATLAB Code - Phase A"
-    path: "phaseA.m"
-  - name: "MATLAB Code - Phase B"
-    path: "phaseB.m"
 group: "propulsion"
 order: 1
 context: "Self-directed project"
-period: "Mar 2025, updated Jan 2026"
-summary: "Reconstruction of ESA JUICE's gravity-assist cruise to Jupiter with SPICE truth data, a Lambert solver and deep-space-maneuver timing optimized by SQP."
+period: "Mar 2025, rebuilt Dec 2026"
+summary: "ESA JUICE's gravity-assist cruise to Jupiter, designed from physics alone in MATLAB and flown in Simulink with navigation errors. The flown trajectory is used only to check the result."
 ---
 
 ## Approach
 
-- **Truth data.** NAIF SPICE kernels give the flyby epochs and the planet and spacecraft states: the lunar-Earth, Venus and Earth gravity assists of the 2023 launch.
-- **Trajectory model.** A multiple-gravity-assist model with one deep-space manoeuvre per leg (MGA-1DSM), with a universal-variable Lambert solver for both short- and long-way transfers.
-- **Optimisation.** The deep-space-manoeuvre timing of each leg is optimised with fmincon (SQP) to minimise delta-v while matching the ESA reference trajectory.
-- **Feasibility.** Each flyby is checked through its turning angle and periapsis altitude.
+- **Search.** A multi-revolution Lambert solver and flyby geometry search over dates, revolutions, branches and planet sequences.
+- **N-body design.** Two-sided multiple shooting with exact derivatives joins the legs in one model: Sun, planets, Moon, solar pressure, relativity and Earth's oblateness.
+- **Optimality.** Primer vector theory checks each manoeuvre. In the patched-conic model, an interval search proves that no route in a stated box of dates improves on the best solution by more than 0.13 m/s.
+- **Flight.** A Simulink model flies the design with launch, tracking and manoeuvre errors, a navigation filter and guidance.
 
 ## Results
 
-The inbound and outbound hyperbolic excess speeds match to 0.008–0.49 km/s at the flybys. The mismatch at Jupiter arrival is 2.7 km/s, which points to the final leg needing a second deep-space manoeuvre.
+FIXED uses ESA's launch day, planned lunar altitude and planet sequence. Everything else is computed.
+
+| | FIXED design | Flown by JUICE |
+|---|---|---|
+| Moon | 19 Aug 2024, 750 km (given) | 19 Aug 2024, 752 km |
+| Earth | 20 Aug 2024, 5905 km | 20 Aug 2024, 6832 km |
+| Venus | 31 Aug 2025, 5106 km | 31 Aug 2025, 5088 km |
+| Earth | 29 Sep 2026, 8627 km | 28 Sep 2026, 8639 km |
+| Earth | 19 Jan 2029, 4732 km | 17 Jan 2029, 4633 km |
+| Jupiter | 19 Aug 2031, 5.71 km/s | 21 Jul 2031, 5.75 km/s |
+
+The flown column comes from ESA's trajectory file. Encounters after December 2026 are its predictions.
+
+- The four-week difference at Jupiter comes from the date ESA chose for its tour of the moons. With that date, every flyby falls within 1.3 hours of the reference.
+- In 120 simulated flights with all errors, every flight reaches Jupiter. Corrections cost 29.8 m/s on average.
+
+## Correction
+
+An earlier version of this page reported a 2.7 km/s mismatch at Jupiter arrival. That comparison was wrong: it used the speed two days before arrival, deep in Jupiter's gravity, instead of the excess speed of 5.75 km/s.
