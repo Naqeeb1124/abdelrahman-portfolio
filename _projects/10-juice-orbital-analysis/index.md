@@ -2,7 +2,7 @@
 layout: default
 categories: [Aerospace, Orbital Mechanics, MATLAB, Simulink, Math]
 title: "Rebuilding JUICE's Trajectory from Physics"
-description: "ESA JUICE's cruise to Jupiter, rebuilt from planet positions, gravity and published mission constraints. The spacecraft ephemeris is never an input: it is only used afterwards to check the result. The design uses a multi-revolution Lambert solver, multiple shooting in a full n-body model, primer vector theory and an interval search that bounds the global optimum. A Simulink model then flies it with navigation errors and correction manoeuvres."
+description: "ESA JUICE's cruise to Jupiter, computed from planet positions, gravity and published mission constraints. The spacecraft ephemeris is never an input: it is only used afterwards to check the result. The design uses a multi-revolution Lambert solver, multiple shooting in a full n-body model, primer vector theory and an interval search that bounds the global optimum. A Simulink model then flies it with navigation errors and correction manoeuvres."
 image: "image.png"
 link: https://github.com/Naqeeb1124/juice-trajectory
 files:
@@ -13,7 +13,7 @@ files:
 group: "propulsion"
 order: 1
 context: "Self-directed project"
-period: "Mar 2025, rebuilt Dec 2026"
+period: "Started Mar 2025"
 summary: "ESA JUICE's gravity-assist cruise to Jupiter, designed from physics alone in MATLAB and flown in Simulink with navigation errors. The flown trajectory is used only to check the result."
 ---
 

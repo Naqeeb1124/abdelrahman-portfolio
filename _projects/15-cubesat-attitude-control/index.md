@@ -14,7 +14,7 @@ files:
 group: "gnc"
 order: 2
 context: "Self-directed project"
-period: "Feb 2026, rebuilt Dec 2026"
+period: "Started Feb 2026"
 summary: "Attitude determination and control for a 1U CubeSat: magnetic detumbling, Kalman filtering and nadir pointing, tested in 200 random runs, with a bound on how fast magnetic detumbling can be."
 ---
 
