@@ -6,11 +6,11 @@ math: true
 kind: Research
 title: "When Does Mean-Field Guidance Hold for a Real Fixed-Wing Fleet?"
 summary: "A responder fleet guided by a mean-field-game planner must contain an adaptive swarm before it reaches a protected region. This research asks for which fleet sizes and flight-control limits the planner's density-level prediction stays valid for real fixed-wing aircraft, and which requirement fails first."
-status: "The 1D and 2D solvers and a trimmed 6-DOF fixed-wing model are done; the autopilot and the fleet simulation come next. A preprint on equilibrium selection in mean-field games is in preparation."
+status: "The 2D planner is verified by grid refinement and the autopilot of the 6-DOF aircraft is designed; the fleet simulation comes next. A preprint on equilibrium selection in mean-field games is in preparation."
 period: "2026 to present"
 supervision: "Supervised by Dr. Ahmed Abdelsamea (applied mathematics)"
 context: "Research in mean-field games, supervised by Dr. Ahmed Abdelsamea"
-role: "Formulation, solvers and aircraft model"
+role: "Formulation, solvers, aircraft model and autopilot"
 description: "Mean-field-game guidance of a fixed-wing responder fleet for swarm containment. Density-level planning scales to large fleets by treating vehicles as point masses with instant response and perfect information. This research asks where that idealization breaks for real fixed-wing aircraft, and predicts each boundary with classical control analysis."
 categories: [Mean-Field Games, Guidance and Control, Fixed-Wing UAVs, PDE Numerics, Python / JAX, Lean 4]
 image: "planner-solution-1d.png"
@@ -86,7 +86,7 @@ The protocol uses 32 seeds per cell, bootstrap confidence intervals, Holm–Bonf
 
 ## Progress so far
 
-The fleet-guidance work is continuing: the solvers and the aircraft model below are done, and the autopilot and fleet simulation come next. A preprint on equilibrium selection in mean-field games is also in preparation.
+The planner solvers, the aircraft model and its autopilot are done. The equilibrium computation with adaptive evaders, a reduced aircraft model and the fleet simulation come next. A preprint on equilibrium selection in mean-field games is also in preparation.
 
 <figure>
   <img src="{{ '/projects/31-thesis-mfg-fixed-wing-guidance/solver-convergence.png' | relative_url }}" alt="Log-log plots of solver error against grid spacing showing second-order convergence" loading="lazy">
@@ -96,6 +96,18 @@ The fleet-guidance work is continuing: the solvers and the aircraft model below 
 - **Foundations:** continuous integration, Wendland kernels with quadrature and Gram-matrix tests, the 1D HJB and Fokker–Planck solvers with planner problems, the 6-DOF Aerosonde model trimmed for wings-level, climbing and turning flight (trim residual ≤ 10⁻⁸), and the first Lean lemma (weighted graph Laplacian) proved.
 - **First planner result (1D, P1):** the adjoint-gradient solver converged in 107 iterations to a residual of 7.8 × 10⁻⁸ with mass-balance error below 10⁻¹⁴. The optimal plan cuts the cost from 3.36 to 1.32 and the leaked fraction from 24.9% to 5.2% compared with stationary responders (figure at the top).
 - **2D solver:** implicit line splitting for the forward and adjoint equations, FFT kernel convolution, and the 2D planner problems, checked against the 1D solver and the linear-quadratic benchmark (2D optimum equals the sum of two 1D optima to 10⁻¹²).
+- **Grid refinement (2D):** on grids from 32² to 256², every problem with an exact solution converges within 10% of its expected order. On the 256² grid of the disk benchmark, where the evaders fly straight at the region and do not adapt, the optimal plan contains 95.5% of the swarm and leaks 4.2%. With no responders, 92.9% leaks. The remaining grid error in the leaked fraction is about 0.005, a tenth of the tolerance that will define the validity envelope.
 - **Aircraft:** linearization about trim checked against finite differences (Jacobian error below 6 × 10⁻⁹), with open-loop longitudinal and lateral modes. All 49 Aerosonde parameters checked against the printed Beard and McLain table.
+- **Autopilot:** roll, course, pitch, altitude and airspeed loops with actuator lags. From 20 to 50 m/s, the smallest phase margin of any loop is 48° and the smallest gain margin is 11 dB, against targets of 45° and 6 dB. On the nonlinear 6-DOF model, a 90° course change at 25 m/s settles in 4.3 s with 1% overshoot. The smallest delay margin of the course loop is 0.28 s.
+
+<figure>
+  <img src="{{ '/projects/31-thesis-mfg-fixed-wing-guidance/planner-snapshots-2d.png' | relative_url }}" alt="Responder density and evader density at four times: responders spread along four approach directions and meet the evader groups before the protected disc" loading="lazy">
+  <figcaption>2D planner on a coarse 40 × 40 grid: responder density (top) and active evader density (bottom) at four times. The dashed circle is the protected region. Four evader groups approach, and the optimal plan sends the responders out to meet them.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/projects/31-thesis-mfg-fixed-wing-guidance/autopilot-margins.png' | relative_url }}" alt="Four panels: phase margin and gain margin of each autopilot loop against airspeed, and course and bank angle during a 90 degree course change" loading="lazy">
+  <figcaption>Autopilot design: (a) phase and (b) gain margins of the five loops from 20 to 50 m/s; (c) course and (d) bank angle during a 90° course change on the nonlinear 6-DOF model, with the bank command limited to 45°.</figcaption>
+</figure>
 
 The code is available on request.
