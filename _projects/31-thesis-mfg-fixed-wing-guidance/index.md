@@ -15,7 +15,10 @@ description: "Mean-field-game guidance of a fixed-wing responder fleet for swarm
 categories: [Mean-Field Games, Guidance and Control, Fixed-Wing UAVs, PDE Numerics, Python / JAX, Lean 4]
 image: "planner-solution-1d.png"
 image_alt: "Three panels: optimal responder density over space and time, active evader density, and evader masses over time for the optimal plan and a zero-velocity plan"
-image_caption: "First verified result (1D planner P1). (a) Optimal responder density m^P over space x and time t; dashed lines mark the protected region D = [-0.2, 0.2]. (b) Active evader density. (c) Evader masses: with the optimal plan 94.8% of the swarm is contained and 5.2% leaks into D, against 75.1% and 24.9% for responders that do not move (α = 0)."
+video: "containment-demo.mp4"
+video_poster: "video-poster.jpg"
+video_alt: "Animation of 100 responder aircraft guarding a dome-shaped region on an island against 100 evaders, first with the mean-field planner, then with four methods side by side, ending with a chart of the average results"
+video_caption: "A simulated demonstration, not a thesis result. 100 responders guard a region against 100 evaders that head for it and never react. Over 64 random runs, the average number of evaders that got in was 4.3 for the ring patrol (perimeter patrol in the film), 8.1 for the scripted swarm, 9.4 for the mean-field planner and 22.5 for Voronoi coverage. So the ring patrol leaks less than the planner. The planner has the lowest total cost, which also counts effort and crowding: 1.5, against 2.0 for the scripted swarm, 2.5 for the ring patrol and 2.7 for Voronoi coverage. The other three methods were tuned only to reduce leaks. Voronoi and scripted see the evaders live, while the planner does not."
 ---
 
 ## The question
@@ -94,7 +97,13 @@ The planner solvers, the aircraft model and its autopilot are done. The equilibr
 </figure>
 
 - **Foundations:** continuous integration, Wendland kernels with quadrature and Gram-matrix tests, the 1D HJB and Fokker–Planck solvers with planner problems, the 6-DOF Aerosonde model trimmed for wings-level, climbing and turning flight (trim residual ≤ 10⁻⁸), and the first Lean lemma (weighted graph Laplacian) proved.
-- **First planner result (1D, P1):** the adjoint-gradient solver converged in 107 iterations to a residual of 7.8 × 10⁻⁸ with mass-balance error below 10⁻¹⁴. The optimal plan cuts the cost from 3.36 to 1.32 and the leaked fraction from 24.9% to 5.2% compared with stationary responders (figure at the top).
+- **First planner result (1D, P1):** the adjoint-gradient solver converged in 107 iterations to a residual of 7.8 × 10⁻⁸ with mass-balance error below 10⁻¹⁴. The optimal plan cuts the cost from 3.36 to 1.32 and the leaked fraction from 24.9% to 5.2% compared with stationary responders (figure below).
+
+<figure>
+  <img src="{{ '/projects/31-thesis-mfg-fixed-wing-guidance/planner-solution-1d.png' | relative_url }}" alt="Three panels: optimal responder density over space and time, active evader density, and evader masses over time for the optimal plan and a zero-velocity plan" loading="lazy">
+  <figcaption>First verified result (1D planner P1). (a) Optimal responder density m^P over space x and time t; dashed lines mark the protected region D = [-0.2, 0.2]. (b) Active evader density. (c) Evader masses: with the optimal plan 94.8% of the swarm is contained and 5.2% leaks into D, against 75.1% and 24.9% for responders that do not move (α = 0).</figcaption>
+</figure>
+
 - **2D solver:** implicit line splitting for the forward and adjoint equations, FFT kernel convolution, and the 2D planner problems, checked against the 1D solver and the linear-quadratic benchmark (2D optimum equals the sum of two 1D optima to 10⁻¹²).
 - **Grid refinement (2D):** on grids from 32² to 256², every problem with an exact solution converges within 10% of its expected order. On the 256² grid of the disk benchmark, where the evaders fly straight at the region and do not adapt, the optimal plan contains 95.5% of the swarm and leaks 4.2%. With no responders, 92.9% leaks. The remaining grid error in the leaked fraction is about 0.005, a tenth of the tolerance that will define the validity envelope.
 - **Aircraft:** linearization about trim checked against finite differences (Jacobian error below 6 × 10⁻⁹), with open-loop longitudinal and lateral modes. All 49 Aerosonde parameters checked against the printed Beard and McLain table.
