@@ -6,6 +6,10 @@ title: "CubeSat Attitude Control and Magnetic Detumbling"
 image: "image.jpg"
 image_alt: "Rendered cutaway of a 1U CubeSat above Earth, showing reaction wheels, magnetorquers and circuit boards"
 image_caption: "Rendered cutaway of the 1U CubeSat. Earth textures: NASA and Solar System Scope (CC BY 4.0), lighting and color changed."
+video: "cubesat-demo.mp4"
+video_poster: "video-poster.jpg"
+video_alt: "Animation of the 1U CubeSat detumbling, pointing at Earth and passing through eclipse"
+video_caption: "Animation of the simulated mission: deployment, detumbling, nadir pointing and eclipse. Earth textures: NASA and Solar System Scope (CC BY 4.0), lighting and color changed."
 description: "Attitude determination and control for a 1U CubeSat in MATLAB and Simulink, with a realistic orbit, magnetic field, disturbances, sensors, actuators and a Kalman filter. The project also asks how fast magnetic torque can stop a tumbling satellite."
 link: https://github.com/Naqeeb1124/cubesat-adcs
 files:
