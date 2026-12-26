@@ -28,7 +28,14 @@ body_class: project-page
     {% endif %}
   </header>
 
-  {% if page.image %}
+  {% if page.video %}
+  <figure class="project-figure">
+    <video controls playsinline preload="metadata" width="1280" height="720"{% if page.video_poster %} poster="{{ project_base | append: page.video_poster | relative_url }}"{% endif %} aria-label="{{ page.video_alt | default: page.title }}">
+      <source src="{{ project_base | append: page.video | relative_url }}" type="video/mp4">
+    </video>
+    {% if page.video_caption %}<figcaption>{{ page.video_caption }}</figcaption>{% endif %}
+  </figure>
+  {% elsif page.image %}
   <figure class="project-figure">
     <img src="{{ project_base | append: page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}">
     {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}

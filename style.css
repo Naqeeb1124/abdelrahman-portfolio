@@ -193,6 +193,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding-left: var(--gutt
 
 .project-figure { margin: 0 0 3rem; max-width: 64rem; }
 .project-figure img { max-height: 36rem; width: auto; }
+.project-figure video { display: block; width: 100%; height: auto; background: #000; }
 .project-figure figcaption, .prose figcaption { font-size: var(--s-1); color: var(--graphite); margin-top: 0.75rem; max-width: 46em; }
 .project-video { margin: 2rem 0; max-width: 50rem; }
 .project-video video { width: 100%; }

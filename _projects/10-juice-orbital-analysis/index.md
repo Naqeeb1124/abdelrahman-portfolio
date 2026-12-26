@@ -4,6 +4,10 @@ categories: [Aerospace, Orbital Mechanics, MATLAB, Simulink, Math]
 title: "Rebuilding JUICE's Trajectory from Physics"
 description: "ESA JUICE's cruise to Jupiter, computed from planet positions, gravity and published mission constraints. The spacecraft ephemeris is never an input: it is only used afterwards to check the result. The design uses a multi-revolution Lambert solver, multiple shooting in a full n-body model, primer vector theory and an interval search that bounds the global optimum. A Simulink model then flies it with navigation errors and correction manoeuvres."
 image: "image.png"
+video: "juice-flight-replay.mp4"
+video_poster: "video-poster.jpg"
+video_alt: "Replay of the simulated JUICE cruise from Earth to Jupiter with its flybys"
+video_caption: "Replay of one simulated flight in Simulink with launch, tracking and manoeuvre errors on, from Earth to Jupiter. Close passes are enlarged at the top right."
 link: https://github.com/Naqeeb1124/juice-trajectory
 files:
   - name: "Technical Report"
