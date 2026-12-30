@@ -9,6 +9,7 @@ body_class: home
 {% assign internship = projects | where: 'group', 'research' | where: 'order', 2 | first %}
 {% assign paper = projects | where: 'group', 'research' | where: 'order', 3 | first %}
 {% assign gradproject = projects | where: 'group', 'research' | where: 'order', 4 | first %}
+{% assign sites = projects | where: 'group', 'research' | where: 'order', 5 | first %}
 
 <section class="intro">
   <div class="intro-text">
@@ -88,6 +89,21 @@ body_class: home
       <p>{{ gradproject.summary }}</p>
       <p><a class="go" href="{{ gradproject.url | remove: '/index' | append: '/' | relative_url }}">Problem and approach</a></p>
     </div>
+  </article>
+
+  {% assign sfolder = sites.path | split: '/' | slice: 1, 1 | first %}
+  <article class="lead-study second">
+    <div class="lead-text">
+      <p class="study-kind">Research in dynamic games, {{ sites.period }}</p>
+      <h2><a href="{{ sites.url | remove: '/index' | append: '/' | relative_url }}">{{ sites.title }}</a></h2>
+      <p>{{ sites.summary }}</p>
+      <p class="status"><span class="status-mark" aria-hidden="true"></span>{{ sites.status }}</p>
+      <p><a class="go" href="{{ sites.url | remove: '/index' | append: '/' | relative_url }}">Question and example</a></p>
+    </div>
+    <figure class="lead-figure">
+      <img src="{{ '/projects/' | append: sfolder | append: '/' | append: sites.image | relative_url }}" alt="{{ sites.image_alt }}">
+      <figcaption>Fifty vehicles, ten of them stuck at site 2. The vehicles gather at site 1; the plan that minimises the potential sends them to site 2.</figcaption>
+    </figure>
   </article>
 </section>
 
