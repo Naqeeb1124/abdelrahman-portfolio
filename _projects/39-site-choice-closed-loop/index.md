@@ -7,7 +7,7 @@ title: "Where Does a Group That Watches Itself Settle?"
 summary: "Vehicles choose between two sites, and each wants to end up where most of the others are. When some of them cannot move, the group can settle at a different site from the one that mean-field theory's usual tie-breaker, the minimiser of the potential, picks out."
 description: "A mean field game can have several equilibria. A common way to pick one is to minimise the game's potential. This project asks whether a finite group whose members watch each other and react settles on that same equilibrium."
 context: "Independent research, work in progress"
-period: "Summer 2026 to present"
+period: "Jun 2026 to present"
 status: "Work in progress: the numbers are computed, the proof is a draft."
 categories: [Mean Field Games, Dynamic Games, Equilibrium Selection, Multi-Agent Systems, Python]
 image: "fifty-vehicles.png"
